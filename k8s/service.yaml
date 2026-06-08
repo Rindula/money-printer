@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: money-printer-service
+spec:
+  type: ClusterIP  # Intern im Kubernetes-Cluster erreichbar
+  ports:
+  - port: 80      # Externer Port
+    targetPort: 8080  # Container-Port
+    protocol: TCP
+  selector:
+    app: money-printer
+

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: money-printer-config
+data:
+  # YouTube API Key (muss manuell ersetzt werden!)
+  YOUTUBE_API_KEY: ""
+  
+  # Konfigurationswerte für das Programm
+  CREATIVE_COMMONS_ONLY: "true"
+  OUTPUT_DIRECTORY: "/app/downloads"
+  MAX_VIDEOS_PER_DAY: "10"
+  LOG_LEVEL: "info"
+  
+  # Health-Check Endpoint (optional)
+  HEALTH_CHECK_PATH: "/health"
+

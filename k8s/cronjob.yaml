@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: money-printer-scheduler
+spec:
+  schedule: "0 */6 * * *"  # Alle 6 Stunden ausführen (Ändere nach Bedarf!)
+  successfulJobsHistoryLimit: 3  # Behalte nur letzte 3 erfolgreiche Jobs
+  failedJobsHistoryLimit: 1      # Behalte letzten fehlgeschlagenen Job
+  jobTemplate:
+    spec:
+      backoffLimit: 4           # Versuche bis zu 4 Mal bei Fehlern
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: money-printer-runner
+            image: ghcr.io/yourusername/money-printer:latest
+            command:
+              - /app/money-printer
+              - run
+              - --mode=batch  # Batch-Modus für CronJobs (nicht interaktiv)
+            envFrom:
+            - configMapRef:
+                name: money-printer-config
+            resources:
+              requests:
+                memory: "256Mi"
+                cpu: "100m"
+              limits:
+                memory: "512Mi"  
+                cpu: "500m"
+

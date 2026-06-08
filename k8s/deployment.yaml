@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: money-printer
+spec:
+  replicas: 3  # Skalierbar! Ändere diese Zahl für mehr Instanzen
+  selector:
+    matchLabels:
+      app: money-printer
+  template:
+    metadata:
+      labels:
+        app: money-printer
+    spec:
+      containers:
+      - name: money-printer
+        image: ghcr.io/yourusername/money-printer:latest
+        #image: local-image-name:money-printer:v1.0  # Für lokale Entwicklung
+        
+        # Ressourcenlimits für Kubernetes-Clustering
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        
+        # Umgebungsvariablen aus ConfigMap laden
+        envFrom:
+        - configMapRef:
+            name: money-printer-config
+        
+        # Port für Health-Checks (optional)
+        ports:
+        - containerPort: 8080
+          
+        # Liveness und Readiness Probes für Auto-Healing
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        
+        readinessProbe:
+          httpGet:
+            path: /health  
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        
+        # Volume Mounts für persistente Daten (Downloads)
+        volumeMounts:
+        - name: downloads-storage
+          mountPath: /app/downloads
+          subPath: videos
+      
+      volumes:
+      - name: downloads-storage
+        persistentVolumeClaim:
+          claimName: money-printer-downloads  # Siehe PVC unten
+

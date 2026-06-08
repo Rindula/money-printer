@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: money-printer-downloads
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi  # Speicher für heruntergeladene Videos
+  # Für lokale Entwicklung (minikube/kind):
+  storageClassName: standard  
+  # Für production mit StorageClass anpassen
+

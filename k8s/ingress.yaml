@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: money-printer-ingress
+spec:
+  rules:
+  - host: money-printer.example.com  # Ändere mit deiner Domain!
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: money-printer-service
+            port:
+              number: 80
+
